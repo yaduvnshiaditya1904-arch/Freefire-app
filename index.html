@@ -14,6 +14,8 @@ OneSignalDeferred.push(async function(OneSignal) {
         serviceWorkerPath: "/Freefire-app/service-worker.js",
     serviceWorkerParam: { scope: "/Freefire-app/" }
   });
+    OneSignal.User.PushSubscription.addEventListener("change", function (e) { alert("sub: " + JSON.stringify(e.current)); });
+alert("perm: " + Notification.permission + " id: " + OneSignal.User.PushSubscription.id);
       await OneSignal.User.PushSubscription.optIn();
 });
 </script>
