@@ -5,6 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>POCKET GRIND</title>
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+OneSignalDeferred.push(async function(OneSignal) {
+  await OneSignal.init({
+    appId: "c0ba7b66-f754-4fef-b216-3f666768041d",
+    serviceWorkerPath: "service-worker.js",
+    serviceWorkerParam: { scope: "/Freefire-app/" }
+  });
+});
+</script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5b800">
 <script>
