@@ -19,6 +19,21 @@ alert("perm: " + Notification.permission + " id: " + OneSignal.User.PushSubscrip
       await OneSignal.User.PushSubscription.optIn();
 });
 </script>
+  <script>
+window.addEventListener('load', function(){
+  var b = document.createElement('button');
+  b.textContent = '🔔 Enable Notifications';
+  b.style.cssText = 'position:fixed;top:80px;right:10px;z-index:99999;padding:10px 14px;background:#f5b800;border:0;border-radius:8px;font-weight:700;';
+  b.onclick = function(){
+    OneSignalDeferred.push(async function(OneSignal){
+      await OneSignal.Notifications.requestPermission();
+      await OneSignal.User.PushSubscription.optIn();
+      alert('perm: ' + Notification.permission + ' id: ' + OneSignal.User.PushSubscription.id);
+    });
+  };
+  document.body.appendChild(b);
+});
+</script>  
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5b800">
 <script>
